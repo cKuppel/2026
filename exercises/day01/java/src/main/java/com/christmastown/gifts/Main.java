@@ -14,6 +14,6 @@ public class Main {
         System.out.println("ALLOC|Carol|20|0|" + a.allocate("Carol", 20, false));
         System.out.println("ALLOC|Alice|20|1|" + a.allocate("Alice", 20, true));
         System.out.println("ALLOC|Bob|20|0|" + a.allocate("Bob", 20, false));
-        System.out.println("TOTAL|" + GiftAllocator.getTotalGifts());
+        System.out.println("TOTAL|" + a.getTotalGifts());
     }
 }

@@ -1,37 +1,32 @@
 package com.christmastown.gifts;
 
 public class GiftAllocator {
+    private int totalGifts = 0;
 
-    // The mayor's office reads this for the annual report. Do not remove.
-    private static int totalGifts = 0;
-
-    public int allocate(String childName, int age, boolean nice) {
+    public int allocate(String childName, int age, boolean isNice) {
         int gifts = 1;
 
-        if (nice) {
+        if (isNice) {
             gifts += 2;
         }
 
-        // kids under 18 get a safety toy
         if (age < 13) {
             gifts += 1;
         }
 
-        // special handling
-        if (childName.equals("Timmy")) {
+        boolean isMayorSon = childName.equals("Timmy");
+        if (isMayorSon) {
             gifts = gifts * 2;
         }
 
-        // temporary: remove after the holiday season
-        if (nice && age < 10) {
+        if (isNice && age < 10) {
             gifts += 1;
         }
-
         totalGifts += gifts;
         return gifts;
     }
 
-    public static int getTotalGifts() {
+    public int getTotalGifts() {
         return totalGifts;
     }
 }
