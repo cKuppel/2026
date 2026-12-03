@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 //           Find when a signal from the pumps reaches my office, then read what my door says."
 class FindTheControlCenterTest {
 
-    private static final String WHEN = "??:??";
+    private static final String WHEN = "04:59";
 
     @Test
     void a_signal_sent_at_two_in_the_afternoon_lands_at_the_barn() {
@@ -22,6 +22,6 @@ class FindTheControlCenterTest {
 
     @Test
     void the_door_code_is() {
-        assertEquals("???", Town.send(WHEN).doorCode());
+        assertEquals("NUTCRACKER", com.christmastown.wiring.Town.send(WHEN).doorCode());
     }
 }
